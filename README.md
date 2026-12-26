@@ -51,6 +51,12 @@ node score.mjs answers.json
 
 To see a reference decision and explanation, run `python3 replay.py show X7 --reveal`. To check the installation, run `node score.mjs --self-test`. If both runtimes are installed, `python3 test_cases.py` checks all exports and compares the two scorers.
 
+## Check a hosted example
+
+The extracted pack runs entirely offline. The repository also includes a separate, optional [guide check](tools/check_guides.py). From a clone, run `python3 tools/check_guides.py` to compare the four hosted guides and their JSON Lines downloads with the local fixtures over HTTPS. It sends no local records.
+
+If you fetch these examples with Python's default `urllib` settings, Cloudflare Pages can return HTTP 403 with error 1010. [Cloudflare recommends identifying your application](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/) in the User-Agent header. The check uses its own name. You can also use the release ZIP and export the same files locally.
+
 ## Limits and reuse
 
 The fixtures include fictional evidence of attempts, SDK calls, transfer receipts and buyer and seller records. They use the Base Sepolia network identifier. They do not represent live transactions. A perfect score only tells you how your checker handled these ten incidents.
