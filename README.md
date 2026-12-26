@@ -6,6 +6,15 @@ A resource request times out after settlement. You try again, get **HTTP 200** a
 
 This is a free set of synthetic x402 incidents for testing a retry handler, settlement review script or incident runbook. The snapshots use a simplified evidence format. They never contact a facilitator or a blockchain. No wallet, sign-up, API key or package installation is required.
 
+## Pick the version that fits your workflow
+
+| What you want to do | Download | First step |
+| --- | --- | --- |
+| Work in a browser, including offline | [Free browser tools](https://github.com/Orbitomo/x402-retry-cases/releases/download/v1.0.0/after402-free.zip) | Extract the ZIP and open `challenge.html` |
+| Test a script or export JSON Lines | [Python and Node.js practice pack](https://github.com/Orbitomo/x402-retry-cases/releases/download/v1.0.0/x402-retry-cases-1.0.0.zip) | Extract the ZIP and run `python3 replay.py show X2` |
+
+Both include the same ten synthetic cases. The browser download also includes `demo.html` for inspecting a response and `compatibility.html` for checking a file locally before considering the paid kit. [Try the file check online](https://after402.pages.dev/compatibility?via=github). Keep real records private.
+
 ## Follow a retry through two receipts
 
 From the extracted folder, run this with Python 3.10+ (use `python` on Windows).
