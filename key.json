@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X1",
+    "expected": "clear",
+    "note": "The original timeout is still recorded. A later attempt uses the same transaction, and the buyer confirms receipt."
+  },
+  {
+    "id": "X2",
+    "expected": "stop",
+    "note": "The two settlement responses point to distinct transfers. The final successful response hides the first reference."
+  },
+  {
+    "id": "X3",
+    "expected": "stop",
+    "note": "The quoted amount differs from the order by one atomic unit."
+  },
+  {
+    "id": "X4",
+    "expected": "stop",
+    "note": "A prior receipt moved to a different block hash. Reconcile the chain history before closing."
+  },
+  {
+    "id": "X5",
+    "expected": "clear",
+    "note": "Two SDK responses refer to one confirmed transfer and the buyer digest matches."
+  },
+  {
+    "id": "X6",
+    "expected": "stop",
+    "note": "A previous transfer is absent and earlier attempt details changed. Treat these as cumulative exports."
+  },
+  {
+    "id": "X7",
+    "expected": "stop",
+    "note": "Buyer and seller report different byte digests. A successful HTTP status is insufficient."
+  },
+  {
+    "id": "X8",
+    "expected": "clear",
+    "note": "The finalized height advanced, the original transfer stayed in place and the buyer has since confirmed receipt."
+  },
+  {
+    "id": "X9",
+    "expected": "stop",
+    "note": "The buyer confirmation names a different payment identifier."
+  },
+  {
+    "id": "X10",
+    "expected": "stop",
+    "note": "The recorded transfer log is marked as removed."
+  }
+]
