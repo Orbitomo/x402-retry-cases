@@ -1,20 +1,62 @@
-# Ten x402 retry cases for your own checker
+# x402 retry cases
 
-Would your script close a case if a retry returned HTTP 200 after the first settlement timed out? What if the finalized height changed but the same transfer was delivered?
+A resource request times out after settlement. You try again, get **HTTP 200** and receive the file. Did the buyer pay once or twice?
 
-Try these ten synthetic incidents, including one multi-order snapshot. No network, wallet, hosted model or payment is required. [Try the browser exercise](https://after402.pages.dev/challenge?via=github) or work locally with Node.js 22+.
+[Run the ten cases in your browser](https://after402.pages.dev/challenge?via=github) · [Download the practice pack](https://github.com/Orbitomo/x402-retry-cases/releases/latest) · [Windows and Linux checks](https://github.com/Orbitomo/x402-retry-cases/actions/workflows/check.yml)
 
-## Running locally
+This is a free set of synthetic x402 incidents for testing a retry handler, settlement review script or incident runbook. The snapshots use a simplified evidence format. They never contact a facilitator or a blockchain. No wallet, sign-up, API key or package installation is required.
 
-1. Download this repository and run `node score.mjs --self-test`.
-2. Give only `cases.json` and `task.txt` to your tool. Each case has a current array of records and may include a baseline. Keep the answer key separate.
-3. Save a JSON object containing keys X1 to X10 and one lowercase value of "clear" or "stop" per key in `answers.json`.
-4. Run `node score.mjs answers.json`. A complete match exits 0, a difference exits 1 and invalid input exits 2. Include paths relative to your current directory.
+## Follow a retry through two receipts
 
-The exercise checks whether evidence is sufficient to close an incident in these fictional scenarios. Each order has one intended payment for one delivery. A stop can mean an explicit conflict, insufficient evidence or invalid input. A perfect score does not establish that a real-world payment succeeded.
+From the extracted folder, run this with Python 3.10+ (use `python` on Windows).
 
-These examples were created for [After 402](https://after402.pages.dev/?via=github), an independent $19 offline review kit. The paid kit contains capture and reconciliation software for your own records. These examples and the scorer work independently. If you already have reliable collection and checks, keep using them.
+```sh
+python3 replay.py show X2
+```
 
-[How to review pending settlement](https://after402.pages.dev/settlement-pending?via=github) · [Debugging a 502 after payment](https://after402.pages.dev/x402-retry?via=github)
+Look at the end of each transaction hash in the output.
 
-You may use, copy and adapt these synthetic cases and the scorer in your own testing. Do not submit secrets or customer data in public issues.
+```text
+sdk     HTTP=200  quote=15000  pending/0000021e -> success/0000021f
+receipt tx=0000021e  blockHash=00002382  finalized=80  logs=present
+receipt tx=0000021f  blockHash=00002382  finalized=80  logs=present
+```
+
+The two receipts in X2 each record a 0.015 USDC transfer. The final HTTP response only mentions the second one. Compare this with X1, where two attempts refer to one transfer, and X7, where the buyer received different bytes. The display shortens hashes so you can scan the examples. Use the full values in the JSON for any comparisons.
+
+Read the three annotated traces with downloadable JSON Lines examples.
+
+- [English · What to check after an x402 timeout](https://after402.pages.dev/retry-timeout?via=github)
+- [日本語 · x402の再試行で二重決済を見分ける](https://after402.pages.dev/retry-timeout-ja?via=github)
+- [Español · Cómo detectar un cobro duplicado al reintentar un pago x402](https://after402.pages.dev/retry-timeout-es?via=github)
+- [简体中文 · x402 超时重试后，如何排查重复扣款](https://after402.pages.dev/retry-timeout-zh?via=github)
+
+## Test your own code
+
+1. Give your checker only `cases.json` and `task.txt`. Keep `key.json` separate. Each case has a `current` array. A nonempty `before` array is the earlier cumulative snapshot of the same incident. A case can contain multiple orders.
+2. To work with one snapshot at a time, stream the records into your own parser. The following commands write to standard output. An absent baseline exits with code 2.
+
+```sh
+python3 replay.py export X1 --phase before
+python3 replay.py export X1 --phase current
+```
+
+3. Save your decisions in `answers.json`, a single UTF-8 JSON object up to 4096 bytes long with exactly one key per case from X1 to X10. Use lowercase `"clear"` or `"stop"`. Each order calls for one payment and one matching delivery. Stop the whole case if any order has conflicting or insufficient evidence.
+4. Run **either** scorer. Python and Node.js 22+ give the same report. Exit code 0 means all ten decisions match, 1 means a different decision, and 2 means invalid input.
+
+```sh
+python3 replay.py score answers.json
+node score.mjs answers.json
+```
+
+To see a reference decision and explanation, run `python3 replay.py show X7 --reveal`. To check the installation, run `node score.mjs --self-test`. If both runtimes are installed, `python3 test_cases.py` checks all exports and compares the two scorers.
+
+## Limits and reuse
+
+The fixtures include fictional evidence of attempts, SDK calls, transfer receipts and buyer and seller records. They use the Base Sepolia network identifier. They do not represent live transactions. A perfect score only tells you how your checker handled these ten incidents.
+
+You may use, copy and adapt these synthetic cases and the scorers in your own testing. Keep credentials, payment signatures and customer records out of public issues.
+
+Orbitomo made these exercises for [After 402](https://after402.pages.dev/?via=github#kit), an independent offline kit for capturing and reconciling your own records (USD 19 once). The practice pack works on its own.
+
+More examples · [Review a pending settlement](https://after402.pages.dev/settlement-pending?via=github) · [Investigate a 502 after payment](https://after402.pages.dev/x402-retry?via=github)
