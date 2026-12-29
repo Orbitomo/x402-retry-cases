@@ -10,10 +10,12 @@ This is a free set of synthetic x402 incidents for testing a retry handler, sett
 
 | What you want to do | Download | First step |
 | --- | --- | --- |
-| Work in a browser, including offline | [Free browser tools](https://github.com/Orbitomo/x402-retry-cases/releases/download/v1.0.0/after402-free.zip) | Extract the ZIP and open `challenge.html` |
+| Work in a browser, including offline | [Free browser tools 1.3.0](https://github.com/Orbitomo/x402-retry-cases/releases/download/after402-free-v1.3.0/after402-free.zip) | Extract the ZIP and open `challenge.html` |
 | Test a script or export JSON Lines | [Python and Node.js practice pack](https://github.com/Orbitomo/x402-retry-cases/releases/download/v1.0.0/x402-retry-cases-1.0.0.zip) | Extract the ZIP and run `python3 replay.py show X2` |
 
 Both include the same ten synthetic cases. The browser download also includes `demo.html` for inspecting a response and `compatibility.html` for checking a file locally before considering the paid kit. [Try the file check online](https://after402.pages.dev/compatibility?via=github). Keep real records private.
+
+[Verify the browser ZIP and see earlier downloads](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.3.0). Use the free application for your own evaluation and internal testing under its included notice. The separate practice cases and scorers retain their testing permissions.
 
 ## Follow a retry through two receipts
 
