@@ -2,20 +2,28 @@
 
 A resource request times out after settlement. You try again, get **HTTP 200** and receive the file. Did the buyer pay once or twice?
 
-[Run the ten cases in your browser](https://after402.pages.dev/challenge?via=github) · [Download the practice pack](https://github.com/Orbitomo/x402-retry-cases/releases/latest) · [Windows and Linux checks](https://github.com/Orbitomo/x402-retry-cases/actions/workflows/check.yml)
+[Run the ten cases in your browser](https://after402.pages.dev/challenge?via=github) · [Download the practice pack](https://github.com/Orbitomo/x402-retry-cases/releases/download/v1.0.0/x402-retry-cases-1.0.0.zip) · [Windows and Linux checks](https://github.com/Orbitomo/x402-retry-cases/actions/workflows/check.yml)
 
 This is a free set of synthetic x402 incidents for testing a retry handler, settlement review script or incident runbook. The snapshots use a simplified evidence format. They never contact a facilitator or a blockchain. No wallet, sign-up, API key or package installation is required.
+
+## Did an x402 retry charge twice?
+
+For a 502 after payment, [inspect the response](https://after402.pages.dev/x402-retry?via=github) with the free examples. For a timeout, [trace the two attempts](https://after402.pages.dev/retry-timeout?via=github) before retrying. Keep real records on your machine.
+
+If your last export looks clean, compare the [three-snapshot example](https://after402.pages.dev/?via=github#history). The middle export changes the receipt. The separate [Recovery Kit · USD 19 once](https://after402.pages.dev/?via=github#kit) checks that history on your own supported JSON Lines exports. [Check compatibility locally](https://after402.pages.dev/compatibility?via=github) first. The exercises here stay free.
+
+Earlier offline copies may say that checkout is closed. That message came from the offline build. See the [current product page](https://after402.pages.dev/?via=github#kit) for availability and terms. No checkout runs inside the free ZIP.
 
 ## Pick the version that fits your workflow
 
 | What you want to do | Download | First step |
 | --- | --- | --- |
-| Work in a browser, including offline | [Free browser tools 1.3.0](https://github.com/Orbitomo/x402-retry-cases/releases/download/after402-free-v1.3.0/after402-free.zip) | Extract the ZIP and open `challenge.html` |
+| Work in a browser, including offline | [Free browser tools 1.3.0 · Guide r2](https://after402.pages.dev/after402-free.zip) | Extract the ZIP and open `challenge.html` |
 | Test a script or export JSON Lines | [Python and Node.js practice pack](https://github.com/Orbitomo/x402-retry-cases/releases/download/v1.0.0/x402-retry-cases-1.0.0.zip) | Extract the ZIP and run `python3 replay.py show X2` |
 
-Both include the same ten synthetic cases. The browser download also includes `demo.html` for inspecting a response and `compatibility.html` for checking a file locally before considering the paid kit. [Try the file check online](https://after402.pages.dev/compatibility?via=github). Keep real records private.
+Both include the same ten synthetic cases. The browser download also includes `demo.html` for inspecting a response and `compatibility.html` for checking a file locally before considering the paid kit. [Try the file check online](https://after402.pages.dev/compatibility?via=github). Keep real records private. [Verify the current free ZIP](https://after402.pages.dev/start#check).
 
-[Verify the browser ZIP and see earlier downloads](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.3.0). Use the free application for your own evaluation and internal testing under its included notice. The separate practice cases and scorers retain their testing permissions.
+[Guide r2 on GitHub](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.3.0-r2) · [Original 1.3.0 archive and earlier downloads](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.3.0). Use the free application for your own evaluation and internal testing under its included notice. The separate practice cases and scorers retain their testing permissions.
 
 ## Follow a retry through two receipts
 
@@ -77,3 +85,7 @@ You may use, copy and adapt these synthetic cases and the scorers in your own te
 Orbitomo made these exercises for [After 402](https://after402.pages.dev/?via=github#kit), an independent offline kit for capturing and reconciling your own records (USD 19 once). The practice pack works on its own.
 
 More examples · [Review a pending settlement](https://after402.pages.dev/settlement-pending?via=github) · [Investigate a 502 after payment](https://after402.pages.dev/x402-retry?via=github)
+
+## If the delivery is an IPFS CAR file
+
+A receipt can show that payment settled while the delivered CAR still lacks a block. [Check a CARv1 file against your root list](https://orbitomo-fieldwork.pages.dev/car-weave/inspect) with CAR Weave’s free checker. You can also [download the offline receiver](https://orbitomo-fieldwork.pages.dev/car-weave/CAR-Weave-Free-1.1.0-r2.zip) and open `first-read.html`. The [sender example](https://orbitomo-fieldwork.pages.dev/car-weave/#dispatch) shows how to identify one missing part from a recipient’s reply. The optional Sender Kit costs USD 29 once. No purchase is needed to receive and check files.
