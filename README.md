@@ -8,6 +8,16 @@ This is a free set of synthetic x402 incidents for testing a retry handler, sett
 
 ## Did an x402 retry charge twice?
 
+[Compare X2 and X5 in one tab](https://after402.pages.dev/compatibility?via=github#two-checks). Both retries end in HTTP 200. In X2, look for two matching transfers in different receipts. In X5, both attempts point to a single transaction.
+
+| Input | Free format check | Recorded Recovery Kit result | What to inspect |
+| --- | --- | --- | --- |
+| X2 | READY | BLOCK · exit 1 | Two transfers for one order |
+| X5 | READY | PASS · exit 0 | One transfer referenced twice |
+| X10 | RECEIPT | No verdict · exit 2 | Removed log on line 3 |
+
+The free check runs in your browser. The kit results were recorded offline on the exact sample files. Save a JSONL example to compare your own script. You can spot the malformed input in X10 without buying anything.
+
 For a 502 after payment, [inspect the response](https://after402.pages.dev/x402-retry?via=github) with the free examples. For a timeout, [trace the two attempts](https://after402.pages.dev/retry-timeout?via=github) before retrying. Keep real records on your machine.
 
 If your last export looks clean, compare the [three-snapshot example](https://after402.pages.dev/?via=github#history). The middle export changes the receipt. The separate [Recovery Kit · USD 19 once](https://after402.pages.dev/?via=github#kit) checks that history on your own supported JSON Lines exports. [Check compatibility locally](https://after402.pages.dev/compatibility?via=github) first. The exercises here stay free.
@@ -92,4 +102,6 @@ More examples · [Review a pending settlement](https://after402.pages.dev/settle
 
 ## If the delivery is an IPFS CAR file
 
-A receipt can show that payment settled while the delivered CAR still lacks a block. [Check a CARv1 file against your root list](https://orbitomo-fieldwork.pages.dev/car-weave/inspect) with CAR Weave’s free checker. You can also [download the offline receiver](https://orbitomo-fieldwork.pages.dev/car-weave/CAR-Weave-Free-1.2.0-r3.zip) and open `first-read.html`. The [sender example](https://orbitomo-fieldwork.pages.dev/car-weave/#dispatch) shows how to identify one missing part from a recipient’s reply. Try the [two-station drill](https://orbitomo-fieldwork.pages.dev/car-weave/check-zip#station) to check a correction ZIP, save the missing CAR and check it again on disk. [Estimate both size limits](https://orbitomo-fieldwork.pages.dev/car-weave/size-check) with the list and return note. The optional Sender Kit 1.2.0 costs USD 29 once. No purchase is needed to receive and check files.
+Payment can settle while the delivered archive still lacks a block. [Check your CARv1 files](https://orbitomo-fieldwork.pages.dev/car-weave/inspect) against trusted roots or [download the free receiver](https://orbitomo-fieldwork.pages.dev/car-weave/CAR-Weave-Free-1.2.0-r3.zip) and open `first-read.html`.
+
+[Try swapping two 544-byte ZIPs](https://orbitomo-fieldwork.pages.dev/car-weave/check-zip#two-desks). East and West each lack two parts, but only one part is missing at both ends. [Get all four cases on GitHub](https://github.com/Orbitomo/ipfs-car-handoff-cases#readme) or use the [disk exercise](https://orbitomo-fieldwork.pages.dev/car-weave/check-zip#station). The receiver and [size estimate](https://orbitomo-fieldwork.pages.dev/car-weave/size-check) are free. The optional [Sender Kit](https://orbitomo-fieldwork.pages.dev/car-weave/#preview) compares replies and prepares separate corrections for USD 29 once.
