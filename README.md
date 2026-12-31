@@ -18,12 +18,16 @@ Earlier offline copies may say that checkout is closed. That message came from t
 
 | What you want to do | Download | First step |
 | --- | --- | --- |
-| Work in a browser, including offline | [Free browser tools 1.3.0 · Guide r2](https://after402.pages.dev/after402-free.zip) | Extract the ZIP and open `challenge.html` |
+| Work in a browser, including offline | [Free browser tools 1.4.0 · Guide r3](https://after402.pages.dev/after402-free.zip) | Extract the ZIP and open `challenge.html` |
 | Test a script or export JSON Lines | [Python and Node.js practice pack](https://github.com/Orbitomo/x402-retry-cases/releases/download/v1.0.0/x402-retry-cases-1.0.0.zip) | Extract the ZIP and run `python3 replay.py show X2` |
 
 Both include the same ten synthetic cases. The browser download also includes `demo.html` for inspecting a response and `compatibility.html` for checking a file locally before considering the paid kit. [Try the file check online](https://after402.pages.dev/compatibility?via=github). Keep real records private. [Verify the current free ZIP](https://after402.pages.dev/start#check).
 
-[Guide r2 on GitHub](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.3.0-r2) · [Original 1.3.0 archive and earlier downloads](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.3.0). Use the free application for your own evaluation and internal testing under its included notice. The separate practice cases and scorers retain their testing permissions.
+**Try X2 without a script.** Mark the case in [the browser exercise](https://after402.pages.dev/challenge?via=github), reveal the result and save `X2-current.jsonl`. Run the free format check on that file. The structure passes even though the two transfers stop the incident from closing. The optional kit checks the order against the evidence.
+
+Have a payment response but no export? [Prepare a one-order checklist](https://after402.pages.dev/order-worksheet?via=github). A manual draft stays unverified. If a receipt is missing, [test a fixed public example](https://after402.pages.dev/node-check?via=github) before using a provider with private transaction references. The page accepts saved replies and never contacts the node. Your provider may charge for reads.
+
+[Guide r3 on GitHub](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.4.0-r3) · [Earlier Guide r2](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.3.0-r2) · [Original 1.3.0 archive and earlier downloads](https://github.com/Orbitomo/x402-retry-cases/releases/tag/after402-free-v1.3.0). Use the free application for your own evaluation and internal testing under its included notice. The separate practice cases and scorers retain their testing permissions.
 
 ## Follow a retry through two receipts
 
@@ -88,4 +92,4 @@ More examples · [Review a pending settlement](https://after402.pages.dev/settle
 
 ## If the delivery is an IPFS CAR file
 
-A receipt can show that payment settled while the delivered CAR still lacks a block. [Check a CARv1 file against your root list](https://orbitomo-fieldwork.pages.dev/car-weave/inspect) with CAR Weave’s free checker. You can also [download the offline receiver](https://orbitomo-fieldwork.pages.dev/car-weave/CAR-Weave-Free-1.1.0-r2.zip) and open `first-read.html`. The [sender example](https://orbitomo-fieldwork.pages.dev/car-weave/#dispatch) shows how to identify one missing part from a recipient’s reply. The optional Sender Kit costs USD 29 once. No purchase is needed to receive and check files.
+A receipt can show that payment settled while the delivered CAR still lacks a block. [Check a CARv1 file against your root list](https://orbitomo-fieldwork.pages.dev/car-weave/inspect) with CAR Weave’s free checker. You can also [download the offline receiver](https://orbitomo-fieldwork.pages.dev/car-weave/CAR-Weave-Free-1.2.0-r3.zip) and open `first-read.html`. The [sender example](https://orbitomo-fieldwork.pages.dev/car-weave/#dispatch) shows how to identify one missing part from a recipient’s reply. Try the [two-station drill](https://orbitomo-fieldwork.pages.dev/car-weave/check-zip#station) to check a correction ZIP, save the missing CAR and check it again on disk. [Estimate both size limits](https://orbitomo-fieldwork.pages.dev/car-weave/size-check) with the list and return note. The optional Sender Kit 1.2.0 costs USD 29 once. No purchase is needed to receive and check files.
