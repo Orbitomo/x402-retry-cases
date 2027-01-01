@@ -10,13 +10,27 @@ This is a free set of synthetic x402 incidents for testing a retry handler, sett
 
 [Compare X2 and X5 in one tab](https://after402.pages.dev/compatibility?via=github#two-checks). Both retries end in HTTP 200. In X2, look for two matching transfers in different receipts. In X5, both attempts point to a single transaction.
 
-| Input | Free format check | Recorded Recovery Kit result | What to inspect |
+| Input | Free format check | Recorded Recovery Kit result | Receipt evidence in atomic units |
 | --- | --- | --- | --- |
-| X2 | READY | BLOCK · exit 1 | Two transfers for one order |
-| X5 | READY | PASS · exit 0 | One transfer referenced twice |
-| X10 | RECEIPT | No verdict · exit 2 | Removed log on line 3 |
+| X2 | READY | BLOCK · exit 1 | Lines 3 and 4 · two transfers total 30,000 |
+| X5 | READY | PASS · exit 0 | Line 3 · 15,000 referenced twice |
+| X10 | RECEIPT | No verdict · exit 2 | Line 3 · removed log. Unknown total |
 
 The free check runs in your browser. The kit results were recorded offline on the exact sample files. Save a JSONL example to compare your own script. You can spot the malformed input in X10 without buying anything.
+
+## Run three retries from a clone
+
+From the repository root, use Python 3.9 or later. Windows users can use `py -3` in place of `python3`. No packages, account or network needed.
+
+```sh
+python3 compare_retries.py
+```
+
+The command checks three fixed snapshots from `cases.json`. It uses full transaction hashes and prints short endings for readability. It cannot decide a live payment. Run `python3 compare_retries.py --json` to get the full references, export digests and a null total for X10.
+
+To test your own code, run `python3 compare_retries.py --export retry-inputs`. This creates a new folder with the same three JSONL files you can save in the browser. Choose a fresh name if it exists. In CI, a successful command means the examples ran, including the intended stops. The recorded product verdicts are separate.
+
+The [original practice pack](https://github.com/Orbitomo/x402-retry-cases/releases/tag/v1.0.0) still uses `replay.py`. The comparison command is in the current repository.
 
 For a 502 after payment, [inspect the response](https://after402.pages.dev/x402-retry?via=github) with the free examples. For a timeout, [trace the two attempts](https://after402.pages.dev/retry-timeout?via=github) before retrying. Keep real records on your machine.
 

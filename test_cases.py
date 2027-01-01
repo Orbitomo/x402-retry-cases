@@ -49,6 +49,22 @@ class RetryCases(unittest.TestCase):
                 self.assertEqual(report, json.loads(js.stdout))
                 self.assertEqual((report["matches"], report["total"]), (10 - code, 10))
 
+    def test_three_retries(self):
+        command = (sys.executable, str(ROOT / "compare_retries.py"))
+        with tempfile.TemporaryDirectory() as work:
+            out = run_cli(*command, "--json", "--export", "three inputs", cwd=work)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            rows = json.loads(out.stdout)["examples"]
+            self.assertEqual([r["case"] for r in rows], ["X2", "X5", "X10"])
+            self.assertEqual([r["atomicTotal"] for r in rows], [30000, 15000, None])
+            self.assertEqual([r["transferCount"] for r in rows], [2, 1, None])
+            self.assertEqual([r["removedLogLines"] for r in rows], [[], [], [3]])
+            self.assertEqual(run_cli(*command, "--export", "three inputs", cwd=work).returncode, 2)
+            for r in rows:
+                exact = run_cli(*REPLAY, "export", r["case"])
+                self.assertEqual(exact.returncode, 0)
+                self.assertEqual((Path(work) / "three inputs" / r["file"]).read_bytes(), exact.stdout)
+
     def test_correct(self):
         self.check_score(json.dumps(CORRECT), 0)
 
